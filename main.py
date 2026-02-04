@@ -7,20 +7,30 @@ Zero-shot prompting - это техника, при которой модель 
 """
 from gigachat_client import get_gigachat
 
+# Настройки параметров модели
+TEMPERATURE = 0.5  # Температура: 0.0-1.0 (ниже = более детерминировано)
+MAX_TOKENS = 500  # Максимальное количество токенов в ответе
+
 
 def zero_shot_example():
-    # Промпт для zero-shot prompting
+    # Контекст (промпт) для zero-shot prompting
     # В zero-shot подходе мы даем только инструкцию без примеров
-    prompt = """Определи тональность отзывов о товаре
+    context = """Определи тональность отзывов о товаре
 Отзывы: 
 Отзыв 1: 'Отличный телефон! Шустрый, легкий, недорогой!'
 Отзыв 2: 'Неплохая игрушка, за эти деньги норм'
 Отзыв 3: 'Ужасный товар! Верните деньги'
 """
+    
     with get_gigachat() as giga:
         try:
-            # Выполнение запроса
-            response = giga.chat(prompt)
+            # Выполнение запроса с явными параметрами
+            # Параметры передаются через словарь запроса
+            response = giga.chat({
+                "messages": [{"role": "user", "content": context}],
+                "temperature": TEMPERATURE,
+                "max_tokens": MAX_TOKENS
+            })
             
             # Вывод результата
             print("Результат анализа тональности (zero-shot-prompting):")
@@ -31,8 +41,8 @@ def zero_shot_example():
 
 
 def few_shot_example():
-    # Промпт для few-shot prompting
-    prompt = """Определи тональность отзывов о товаре.
+    # Контекст (промпт) для few-shot prompting
+    context = """Определи тональность отзывов о товаре.
 Пример положительного отзыва: "Все супер! Отличный товар".
 Пример отрицательного отзыва: "Некачественный товар, сломался через день!"
 Пример нейтрального отзыва: "За свои деньги пойдет".
@@ -43,10 +53,16 @@ def few_shot_example():
 Отзыв 3: 'Ужасный товар! Верните деньги'
 '''
 """
+    
     with get_gigachat() as giga:
         try:
-            # Выполнение запроса
-            response = giga.chat(prompt)
+            # Выполнение запроса с явными параметрами
+            # Параметры передаются через словарь запроса
+            response = giga.chat({
+                "messages": [{"role": "user", "content": context}],
+                "temperature": TEMPERATURE,
+                "max_tokens": MAX_TOKENS
+            })
             
             # Вывод результата
             print("Результат анализа тональности (few-shot-prompting):")
@@ -56,9 +72,9 @@ def few_shot_example():
 
 
 def chain_of_thought_example():
-    # Промпт для chain-of-thought prompting
+    # Контекст (промпт) для chain-of-thought prompting
     # Показываем примеры пошагового рассуждения
-    prompt = """Определи тональность отзывов о товаре. 
+    context = """Определи тональность отзывов о товаре. 
 Для каждого отзыва покажи пошаговое рассуждение.
 
 Пример 1:
@@ -94,10 +110,16 @@ def chain_of_thought_example():
 Отзыв 3: 'Ужасный товар! Верните деньги'
 '''
 """
+    
     with get_gigachat() as giga:
         try:
-            # Выполнение запроса
-            response = giga.chat(prompt)
+            # Выполнение запроса с явными параметрами
+            # Параметры передаются через словарь запроса
+            response = giga.chat({
+                "messages": [{"role": "user", "content": context}],
+                "temperature": TEMPERATURE,
+                "max_tokens": MAX_TOKENS
+            })
             
             # Вывод результата
             print("Результат анализа тональности "
@@ -108,8 +130,8 @@ def chain_of_thought_example():
 
 
 def few_shot_formatting_example():
-    # Промпт для few-shot-formatting prompting
-    prompt = """Определи тональность отзывов о товаре.
+    # Контекст (промпт) для few-shot-formatting prompting
+    context = """Определи тональность отзывов о товаре.
 Пример положительного отзыва: "Все супер! Отличный товар".
 Пример отрицательного отзыва: "Некачественный товар, сломался через день!"
 Пример нейтрального отзыва: "За свои деньги пойдет".
@@ -147,13 +169,20 @@ def few_shot_formatting_example():
 Отзыв 5: 'Телефон сломался через месяц (( Обидно!'
 '''
 """
+    
     with get_gigachat() as giga:
         try:
-            # Выполнение запроса
-            response = giga.chat(prompt)
+            # Выполнение запроса с явными параметрами
+            # Параметры передаются через словарь запроса
+            response = giga.chat({
+                "messages": [{"role": "user", "content": context}],
+                "temperature": TEMPERATURE,
+                "max_tokens": MAX_TOKENS
+            })
             
             # Вывод результата
-            print("Результат анализа тональности (few-shot-formatting-prompting):")
+            print("Результат анализа тональности "
+                  "(few-shot-formatting-prompting):")
             print(response.choices[0].message.content)
         except Exception as e:
             print(f"Ошибка при выполнении запроса: {e}")
