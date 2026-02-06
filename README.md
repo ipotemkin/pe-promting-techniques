@@ -25,13 +25,20 @@ Python и показывают практическое применение р�
 
 ```
 prompts-techniques/
-├── main.py                 # Основной файл с примерами техник
-├── gigachat_client.py      # Клиент для работы с GigaChat API
-├── requirements.txt        # Зависимости проекта
-├── .gitignore              # Исключения для Git
-├── README.md               # Документация проекта
-└── prompts/                # Директория с промптами
-    └── zero-shot.txt       # Пример промпта
+├── main.py                      # Основной файл с примерами техник
+├── gigachat_client.py           # Клиент для работы с GigaChat API
+├── requirements.txt             # Зависимости проекта
+├── .gitignore                   # Исключения для Git
+├── README.md                    # Документация проекта
+├── prompts/                     # Директория с промптами
+│   └── zero-shot.txt           # Пример промпта
+└── reviews_assistant/           # Модуль для анализа отзывов
+    ├── __init__.py             # Инициализация модуля
+    ├── helpers.py              # Вспомогательные функции
+    ├── few_short.py            # Few-shot prompting
+    ├── chain_of_thought.py      # Chain-of-thought prompting
+    ├── few_shot_formatting.py  # Few-shot formatting prompting
+    └── reviews.csv             # CSV файл с отзывами для анализа
 ```
 
 ## Требования
@@ -67,14 +74,18 @@ pip install -r requirements.txt
    Создайте файл `.env` в корне проекта:
    ```
    GIGACHAT_CLIENT_SECRET=your_client_secret_here
+   GIGACHAT_SCOPE=your_scope_here
    ```
    
-   Или экспортируйте переменную окружения:
+   Или экспортируйте переменные окружения:
    ```bash
    export GIGACHAT_CLIENT_SECRET="your_client_secret_here"
+   export GIGACHAT_SCOPE="your_scope_here"
    ```
 
 ## Использование
+
+### Базовые примеры
 
 Запустите основной файл для выполнения всех примеров:
 
@@ -84,6 +95,36 @@ python main.py
 
 Это выполнит все четыре техники промптинга последовательно и 
 выведет результаты.
+
+### Анализ отзывов из CSV файла
+
+Для анализа отзывов из CSV файла используйте модуль 
+`reviews_assistant`:
+
+```bash
+# Few-shot prompting
+python reviews_assistant/few_short.py
+
+# Chain-of-thought prompting
+python reviews_assistant/chain_of_thought.py
+
+# Few-shot formatting prompting
+python reviews_assistant/few_shot_formatting.py
+```
+
+Все скрипты автоматически загружают отзывы из файла 
+`reviews_assistant/reviews.csv` и анализируют их тональность.
+
+**Формат CSV файла:**
+- Колонка `Rating` - рейтинг отзыва (1-5)
+- Колонка `Review_Text` - текст отзыва
+
+Скрипты выводят:
+- По 3 наиболее характерных отзыва в каждой категории 
+  (положительные, нейтральные, отрицательные)
+- Итоговую статистику с количеством и процентами по каждой 
+  категории
+- Расход токенов для каждого запроса
 
 ### Настройка параметров модели
 
@@ -135,8 +176,12 @@ MAX_TOKENS = 500   # Максимальное количество токено�
 
 **Пример:**
 - Системный промпт: инструкция + примеры + требования к 
-  форматированию таблицы
+  форматированию вывода
 - Пользовательский промпт: отзывы для анализа
+
+**Формат вывода:**
+- Список из 3 наиболее ярких отзывов в каждой категории
+- Итоговая статистика с количеством и процентами по категориям
 
 ## Архитектура кода
 
@@ -148,6 +193,24 @@ MAX_TOKENS = 500   # Максимальное количество токено�
 
 Это соответствует best practices работы с LLM API и позволяет 
 четко разделять инструкции от данных.
+
+### Модуль reviews_assistant
+
+Модуль `reviews_assistant` содержит:
+
+- **helpers.py** - вспомогательные функции:
+  - `load_reviews_from_csv()` - загрузка отзывов из CSV файла
+  - `format_reviews_for_prompt()` - форматирование отзывов для 
+    передачи в промпт
+  - `get_user_prompt()` - получение готового пользовательского 
+    промпта с отзывами
+  - `execute_prompt_with_report()` - выполнение запроса к модели 
+    с выводом результата и расхода токенов
+
+- **few_short.py** - реализация few-shot prompting
+- **chain_of_thought.py** - реализация chain-of-thought prompting
+- **few_shot_formatting.py** - реализация few-shot formatting 
+  prompting
 
 ### Параметры модели
 
@@ -165,11 +228,16 @@ response = giga.chat({
 })
 ```
 
+В модуле `reviews_assistant` параметры настраиваются в функции 
+`execute_prompt_with_report()`.
+
 ## Зависимости
 
 - `gigachat==0.2.0` - библиотека для работы с GigaChat API
 - `python-dotenv==1.2.1` - загрузка переменных окружения из .env
 - `dotenv==0.9.9` - дополнительная поддержка .env файлов
+
+Все зависимости указаны в файле `requirements.txt`.
 
 ## Лицензия
 
