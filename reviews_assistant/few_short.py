@@ -61,4 +61,4 @@ FEW_SHOT_SYSTEM_PROMPT = """
 
 if __name__ == "__main__":
     user_prompt = get_user_prompt()
-    execute_prompt_with_report(FEW_SHOT_SYSTEM_PROMPT, user_prompt)
+    execute_prompt_with_report(FEW_SHOT_SYSTEM_PROMPT, user_prompt, traced=True)

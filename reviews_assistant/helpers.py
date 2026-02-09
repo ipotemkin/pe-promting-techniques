@@ -49,9 +49,14 @@ def get_user_prompt():
     return user_prompt
 
 
-def execute_prompt_with_report(system_prompt: str, user_prompt, 
-                                max_tokens=5000):
-    with get_gigachat() as giga:
+def execute_prompt_with_report(
+    system_prompt: str,
+    user_prompt, 
+    max_tokens=5000,
+    *,
+    traced=False,
+):
+    with get_gigachat(traced=traced) as giga:
         try:
             # Выполнение запроса с разделением на системный и 
             # пользовательский промпты

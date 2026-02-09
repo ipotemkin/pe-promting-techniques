@@ -77,4 +77,4 @@ CHAIN_OF_THOUGHT_SYSTEM_PROMPT = """# Определение тональнос�
 
 if __name__ == "__main__":
     user_prompt = get_user_prompt()
-    execute_prompt_with_report(CHAIN_OF_THOUGHT_SYSTEM_PROMPT, user_prompt)
+    execute_prompt_with_report(CHAIN_OF_THOUGHT_SYSTEM_PROMPT, user_prompt, traced=True)

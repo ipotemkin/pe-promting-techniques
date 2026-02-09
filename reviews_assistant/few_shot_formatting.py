@@ -66,5 +66,6 @@ if __name__ == "__main__":
     execute_prompt_with_report(
         FEW_SHOT_FORMATTING_SYSTEM_PROMPT, 
         user_prompt,
-        max_tokens=10000
+        max_tokens=10000,
+        traced=True,
     )
