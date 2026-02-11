@@ -63,7 +63,7 @@ def few_shot_example():
 Отзыв 3: 'Ужасный товар! Верните деньги'
 """
     
-    with get_gigachat() as giga:
+    with get_gigachat(verify_ssl_certs=True) as giga:
         try:
             # Выполнение запроса с разделением на системный и 
             # пользовательский промпты
@@ -83,7 +83,7 @@ def few_shot_example():
             print(f"Ошибка при выполнении запроса: {e}")
 
 
-def chain_of_thought_example():
+def chain_of_thought_example(verify_ssl_certs=True):
     # Системный промпт - инструкции и примеры рассуждений
     system_prompt = """Определи тональность отзывов о товаре.
 Один отзыв может относиться только к одной категории.
@@ -124,7 +124,7 @@ def chain_of_thought_example():
 Отзыв 3: 'Ужасный товар! Верните деньги'
 """
     
-    with get_gigachat() as giga:
+    with get_gigachat(verify_ssl_certs=True) as giga:
         try:
             # Выполнение запроса с разделением на системный и 
             # пользовательский промпты
@@ -145,7 +145,7 @@ def chain_of_thought_example():
             print(f"Ошибка при выполнении запроса: {e}")
 
 
-def few_shot_formatting_example():
+def few_shot_formatting_example(verify_ssl_certs=True):
     # Системный промпт - инструкции, примеры и форматирование
     system_prompt = """Определи тональность отзывов о товаре.
 Пример положительного отзыва: "Все супер! Отличный товар".
